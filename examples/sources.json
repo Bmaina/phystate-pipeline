@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {"adapter": "tabular", "source_id": "sentinel2_ndvi_export", "source_kind": "satellite_optical",
+     "path": "data/satellite_ndvi.csv", "field_col": "field_id", "time_col": "date",
+     "variables": {"ndvi": "ndvi"}, "quality_col": "clear_fraction", "min_quality": 0.8},
+
+    {"adapter": "tabular", "source_id": "weather_station", "source_kind": "weather",
+     "path": "data/weather.json", "field_col": "parcel", "time_col": "day",
+     "variables": {"rain_mm": "precip_mm"}, "aggregate": {"rain_mm": "sum"}, "units": {"rain_mm": "mm"}},
+
+    {"adapter": "tabular", "source_id": "soil_probe_network", "source_kind": "iot_sensor",
+     "path": "data/soil_sensors.jsonl", "field_col": "device_field", "time_col": "ts",
+     "variables": {"soil_moisture_vwc": "soil_moisture_vwc"}, "aggregate": {"soil_moisture_vwc": "mean"}},
+
+    {"adapter": "tabular", "source_id": "drone_survey", "source_kind": "drone",
+     "path": "data/drone_flights.tsv", "field_col": "plot", "time_col": "flight_date",
+     "time_format": "%d/%m/%Y", "variables": {"ndvi": "ndvi_mean"}},
+
+    {"adapter": "tabular", "source_id": "lender_input_records", "source_kind": "enterprise",
+     "path": "data/enterprise_purchases.json", "field_col": "parcel", "time_col": "record_date",
+     "variables": {"seed_purchased_kg": "seed_purchased_kg"}, "aggregate": {"seed_purchased_kg": "sum"}}
+  ]
+}

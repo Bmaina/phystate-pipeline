@@ -1,0 +1,517 @@
+{
+  "baseline": {
+    "auc_vs_healthy": {
+      "satellite_divergence_D (fields with enough clear observations)": {
+        "failed_midseason": 0.9761842059925278,
+        "misreported_planting_date": 0.9845074497323882,
+        "never_planted": 1.0,
+        "undersized_plot": 0.999815160900329
+      },
+      "weather_dry_spell_S": {
+        "failed_midseason": 0.6559394999999999,
+        "misreported_planting_date": 0.49540449999999997,
+        "never_planted": 0.5040990000000001,
+        "undersized_plot": 0.49234999999999995
+      }
+    },
+    "modes": {
+      "combined": {
+        "failure_underdetermined_rate_pooled": 0.39,
+        "false_proceed_rate_by_scenario": {
+          "failed_midseason": 0.096,
+          "misreported_planting_date": 0.096,
+          "never_planted": 0.0,
+          "undersized_plot": 0.0
+        },
+        "false_proceed_rate_pooled": 0.048,
+        "false_stop_rate_healthy": 0.001,
+        "healthy_supported_rate": 0.853,
+        "healthy_underdetermined_rate": 0.146,
+        "verdict_rates": {
+          "failed_midseason": {
+            "Conflicted": 0.566,
+            "Supported": 0.096,
+            "Underdetermined": 0.338
+          },
+          "healthy": {
+            "Conflicted": 0.001,
+            "Supported": 0.853,
+            "Underdetermined": 0.146
+          },
+          "misreported_planting_date": {
+            "Conflicted": 0.317,
+            "Supported": 0.096,
+            "Underdetermined": 0.587
+          },
+          "never_planted": {
+            "Conflicted": 0.901,
+            "Supported": 0.0,
+            "Underdetermined": 0.099
+          },
+          "undersized_plot": {
+            "Conflicted": 0.464,
+            "Supported": 0.0,
+            "Underdetermined": 0.536
+          }
+        }
+      },
+      "satellite": {
+        "failure_underdetermined_rate_pooled": 0.45299999999999996,
+        "false_proceed_rate_by_scenario": {
+          "failed_midseason": 0.096,
+          "misreported_planting_date": 0.096,
+          "never_planted": 0.0,
+          "undersized_plot": 0.0
+        },
+        "false_proceed_rate_pooled": 0.048,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.853,
+        "healthy_underdetermined_rate": 0.147,
+        "verdict_rates": {
+          "failed_midseason": {
+            "Conflicted": 0.416,
+            "Supported": 0.096,
+            "Underdetermined": 0.488
+          },
+          "healthy": {
+            "Conflicted": 0.0,
+            "Supported": 0.853,
+            "Underdetermined": 0.147
+          },
+          "misreported_planting_date": {
+            "Conflicted": 0.268,
+            "Supported": 0.096,
+            "Underdetermined": 0.636
+          },
+          "never_planted": {
+            "Conflicted": 0.901,
+            "Supported": 0.0,
+            "Underdetermined": 0.099
+          },
+          "undersized_plot": {
+            "Conflicted": 0.411,
+            "Supported": 0.0,
+            "Underdetermined": 0.589
+          }
+        }
+      }
+    }
+  },
+  "note": "SYNTHETIC LOGIC CHECK - not field evidence. Real crop-field benchmark: not yet run.",
+  "simulation_parameters": {
+    "acceptable_false_proceed_rate": 0.05,
+    "background_dry_spell_prob": 0.15,
+    "base_ndvi_range": [
+      0.15,
+      0.25
+    ],
+    "calibration_n_healthy": 2000,
+    "cloud_loss": 0.6,
+    "date_shift_abs_days": [
+      10,
+      40
+    ],
+    "drought_driven_share_of_failures": 0.6,
+    "drought_lead_days": 30,
+    "dry_spell_len_days": 20,
+    "failure_decay_days": 12,
+    "failure_start_after_planting": [
+      50,
+      120
+    ],
+    "fallow_weed_bump_amplitude": [
+      0.0,
+      0.15
+    ],
+    "greenup_offset_days": 45,
+    "greenup_width": 8,
+    "master_seed": 20261204,
+    "n_per_scenario": 1000,
+    "n_per_scenario_sweep": 300,
+    "ndvi_noise_sd": 0.05,
+    "p_wet_drought": 0.08,
+    "p_wet_normal": 0.3,
+    "peak_ndvi_range": [
+      0.75,
+      0.9
+    ],
+    "planting_doy_range": [
+      100,
+      140
+    ],
+    "rain_mean_mm": 8.0,
+    "residual_cloud_rate": 0.05,
+    "revisit_days": 5,
+    "season_end_doy": 300,
+    "season_start_doy": 90,
+    "senescence_offset_days": 140,
+    "senescence_width": 8,
+    "sweep_cloud_loss": [
+      0.4,
+      0.6,
+      0.8,
+      0.9
+    ],
+    "sweep_noise_sd": [
+      0.03,
+      0.05,
+      0.08,
+      0.12,
+      0.16
+    ],
+    "t_high_multiplier": 2.0,
+    "t_low_quantile": 0.95,
+    "undersized_crop_fraction": [
+      0.25,
+      0.55
+    ],
+    "weather_threshold_quantile": 0.9
+  },
+  "stress_sweep_thresholds_held_fixed": [
+    {
+      "cloud_loss": 0.4,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.05,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.99,
+        "healthy_underdetermined_rate": 0.01
+      },
+      "ndvi_noise_sd": 0.03,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.05,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.99,
+        "healthy_underdetermined_rate": 0.01
+      }
+    },
+    {
+      "cloud_loss": 0.6,
+      "combined": {
+        "breaches_false_proceed_limit": true,
+        "false_proceed_rate_pooled": 0.05416666666666667,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.9066666666666666,
+        "healthy_underdetermined_rate": 0.09333333333333334
+      },
+      "ndvi_noise_sd": 0.03,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.05416666666666667,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.9066666666666666,
+        "healthy_underdetermined_rate": 0.09333333333333334
+      }
+    },
+    {
+      "cloud_loss": 0.8,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0225,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.42333333333333334,
+        "healthy_underdetermined_rate": 0.5766666666666667
+      },
+      "ndvi_noise_sd": 0.03,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0225,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.42333333333333334,
+        "healthy_underdetermined_rate": 0.5766666666666667
+      }
+    },
+    {
+      "cloud_loss": 0.9,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.006666666666666667,
+        "false_stop_rate_healthy": 0.006666666666666667,
+        "healthy_supported_rate": 0.06333333333333334,
+        "healthy_underdetermined_rate": 0.93
+      },
+      "ndvi_noise_sd": 0.03,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.006666666666666667,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.06333333333333334,
+        "healthy_underdetermined_rate": 0.9366666666666666
+      }
+    },
+    {
+      "cloud_loss": 0.4,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.03166666666666667,
+        "false_stop_rate_healthy": 0.006666666666666667,
+        "healthy_supported_rate": 0.9633333333333334,
+        "healthy_underdetermined_rate": 0.03
+      },
+      "ndvi_noise_sd": 0.05,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.03166666666666667,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.9633333333333334,
+        "healthy_underdetermined_rate": 0.03666666666666667
+      }
+    },
+    {
+      "cloud_loss": 0.6,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.042499999999999996,
+        "false_stop_rate_healthy": 0.013333333333333334,
+        "healthy_supported_rate": 0.8466666666666667,
+        "healthy_underdetermined_rate": 0.14
+      },
+      "ndvi_noise_sd": 0.05,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.042499999999999996,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.8466666666666667,
+        "healthy_underdetermined_rate": 0.15333333333333332
+      }
+    },
+    {
+      "cloud_loss": 0.8,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.023333333333333334,
+        "false_stop_rate_healthy": 0.006666666666666667,
+        "healthy_supported_rate": 0.3466666666666667,
+        "healthy_underdetermined_rate": 0.6466666666666666
+      },
+      "ndvi_noise_sd": 0.05,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.023333333333333334,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.3466666666666667,
+        "healthy_underdetermined_rate": 0.6533333333333333
+      }
+    },
+    {
+      "cloud_loss": 0.9,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0025,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.08,
+        "healthy_underdetermined_rate": 0.92
+      },
+      "ndvi_noise_sd": 0.05,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0025,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.08,
+        "healthy_underdetermined_rate": 0.92
+      }
+    },
+    {
+      "cloud_loss": 0.4,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.025833333333333333,
+        "false_stop_rate_healthy": 0.01,
+        "healthy_supported_rate": 0.8933333333333333,
+        "healthy_underdetermined_rate": 0.09666666666666666
+      },
+      "ndvi_noise_sd": 0.08,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.025833333333333333,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.8933333333333333,
+        "healthy_underdetermined_rate": 0.10666666666666667
+      }
+    },
+    {
+      "cloud_loss": 0.6,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0275,
+        "false_stop_rate_healthy": 0.01,
+        "healthy_supported_rate": 0.8433333333333334,
+        "healthy_underdetermined_rate": 0.14666666666666667
+      },
+      "ndvi_noise_sd": 0.08,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0275,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.8433333333333334,
+        "healthy_underdetermined_rate": 0.15666666666666668
+      }
+    },
+    {
+      "cloud_loss": 0.8,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0225,
+        "false_stop_rate_healthy": 0.006666666666666667,
+        "healthy_supported_rate": 0.3433333333333333,
+        "healthy_underdetermined_rate": 0.65
+      },
+      "ndvi_noise_sd": 0.08,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0225,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.3433333333333333,
+        "healthy_underdetermined_rate": 0.6566666666666666
+      }
+    },
+    {
+      "cloud_loss": 0.9,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.005833333333333334,
+        "false_stop_rate_healthy": 0.0033333333333333335,
+        "healthy_supported_rate": 0.07,
+        "healthy_underdetermined_rate": 0.9266666666666666
+      },
+      "ndvi_noise_sd": 0.08,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.005833333333333334,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.07,
+        "healthy_underdetermined_rate": 0.93
+      }
+    },
+    {
+      "cloud_loss": 0.4,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.005833333333333334,
+        "false_stop_rate_healthy": 0.05,
+        "healthy_supported_rate": 0.37666666666666665,
+        "healthy_underdetermined_rate": 0.5733333333333334
+      },
+      "ndvi_noise_sd": 0.12,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.005833333333333334,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.37666666666666665,
+        "healthy_underdetermined_rate": 0.6233333333333333
+      }
+    },
+    {
+      "cloud_loss": 0.6,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.01,
+        "false_stop_rate_healthy": 0.06666666666666667,
+        "healthy_supported_rate": 0.36333333333333334,
+        "healthy_underdetermined_rate": 0.57
+      },
+      "ndvi_noise_sd": 0.12,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.01,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.36333333333333334,
+        "healthy_underdetermined_rate": 0.6366666666666667
+      }
+    },
+    {
+      "cloud_loss": 0.8,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.01,
+        "false_stop_rate_healthy": 0.023333333333333334,
+        "healthy_supported_rate": 0.18666666666666668,
+        "healthy_underdetermined_rate": 0.79
+      },
+      "ndvi_noise_sd": 0.12,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.01,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.18666666666666668,
+        "healthy_underdetermined_rate": 0.8133333333333334
+      }
+    },
+    {
+      "cloud_loss": 0.9,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0025,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.04666666666666667,
+        "healthy_underdetermined_rate": 0.9533333333333334
+      },
+      "ndvi_noise_sd": 0.12,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0025,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.04666666666666667,
+        "healthy_underdetermined_rate": 0.9533333333333334
+      }
+    },
+    {
+      "cloud_loss": 0.4,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0,
+        "false_stop_rate_healthy": 0.09666666666666666,
+        "healthy_supported_rate": 0.03666666666666667,
+        "healthy_underdetermined_rate": 0.8666666666666667
+      },
+      "ndvi_noise_sd": 0.16,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.03666666666666667,
+        "healthy_underdetermined_rate": 0.9633333333333334
+      }
+    },
+    {
+      "cloud_loss": 0.6,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0025,
+        "false_stop_rate_healthy": 0.07333333333333333,
+        "healthy_supported_rate": 0.08666666666666667,
+        "healthy_underdetermined_rate": 0.84
+      },
+      "ndvi_noise_sd": 0.16,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0025,
+        "false_stop_rate_healthy": 0.0033333333333333335,
+        "healthy_supported_rate": 0.08666666666666667,
+        "healthy_underdetermined_rate": 0.91
+      }
+    },
+    {
+      "cloud_loss": 0.8,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.005,
+        "false_stop_rate_healthy": 0.03333333333333333,
+        "healthy_supported_rate": 0.06,
+        "healthy_underdetermined_rate": 0.9066666666666666
+      },
+      "ndvi_noise_sd": 0.16,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.005,
+        "false_stop_rate_healthy": 0.01,
+        "healthy_supported_rate": 0.06,
+        "healthy_underdetermined_rate": 0.93
+      }
+    },
+    {
+      "cloud_loss": 0.9,
+      "combined": {
+        "breaches_false_proceed_limit": false,
+        "false_proceed_rate_pooled": 0.0,
+        "false_stop_rate_healthy": 0.01,
+        "healthy_supported_rate": 0.01,
+        "healthy_underdetermined_rate": 0.98
+      },
+      "ndvi_noise_sd": 0.16,
+      "satellite": {
+        "false_proceed_rate_pooled": 0.0,
+        "false_stop_rate_healthy": 0.0,
+        "healthy_supported_rate": 0.01,
+        "healthy_underdetermined_rate": 0.99
+      }
+    }
+  ],
+  "thresholds_from_calibration_set": {
+    "dry_spell_threshold_days": 17.0,
+    "t_high": 0.2522,
+    "t_low": 0.1261
+  }
+}

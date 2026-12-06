@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {"id": "soil_probe_reports_through_growth_window", "variable": "soil_moisture_vwc",
+     "source_kind": "iot_sensor", "window_days": [30, 120], "stat": "count", "op": ">=", "value": 60,
+     "on_fail": "inconclusive", "role": "secondary"},
+    {"id": "seed_purchase_before_planting", "variable": "seed_purchased_kg",
+     "source_kind": "enterprise", "window_days": [-45, 10], "stat": "sum", "op": ">=", "value": 1,
+     "on_fail": "contradicts", "role": "secondary"}
+  ]
+}
