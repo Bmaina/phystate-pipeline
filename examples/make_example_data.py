@@ -50,13 +50,16 @@ for f in FIELDS:
                         "precip_mm": round(float(rng.exponential(8.0)) if wet else 0.0, 1)})
 json.dump({"records": records}, open(os.path.join(DATA, "weather.json"), "w"))
 
-# 3. IoT soil sensors (JSONL, 4 readings per day: aggregated to a daily mean by the adapter)
+# 3. IoT soil sensors (JSONL, 4 readings per day: aggregated to a daily mean by the adapter).
+#    Simple bucket model: moisture decays slowly and jumps with that day's rainfall.
+rain_by = {(r["parcel"], r["day"]): r["precip_mm"] for r in records}
 with open(os.path.join(DATA, "soil_sensors.jsonl"), "w") as fh:
     for f in FIELDS:
         m = 0.20
         for d in season:
             for h in (0, 6, 12, 18):
-                m = float(np.clip(m * 0.98 + rng.normal(0, 0.004), 0.05, 0.45))
+                bump = 0.004 * rain_by[(f, d.isoformat())] if h == 0 else 0.0
+                m = float(np.clip(m * 0.985 + bump + rng.normal(0, 0.004), 0.05, 0.45))
                 fh.write(json.dumps({"ts": f"{d.isoformat()}T{h:02d}:00:00Z", "device_field": f,
                                      "soil_moisture_vwc": round(m, 4)}) + "\n")
 

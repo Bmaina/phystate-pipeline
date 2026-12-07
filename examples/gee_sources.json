@@ -1,0 +1,7 @@
+{
+  "sources": [
+    {"adapter": "gee_sentinel2", "source_id": "sentinel2_gee", "ee_project": "YOUR-EARTH-ENGINE-PROJECT",
+     "scale_m": 10, "max_cloud_pct": 80, "min_valid_fraction": 0.5},
+    {"adapter": "gee_chirps", "source_id": "chirps_gee", "ee_project": "YOUR-EARTH-ENGINE-PROJECT"}
+  ]
+}

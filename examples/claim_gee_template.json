@@ -1,0 +1,12 @@
+{
+  "claim_id": "TEMPLATE-001",
+  "field_id": "REPLACE-ME",
+  "planting_date": "2025-05-05",
+  "crop": "maize",
+  "as_of": "2025-10-01",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[-93.600, 42.000], [-93.590, 42.000], [-93.590, 42.010], [-93.600, 42.010], [-93.600, 42.000]]]
+  },
+  "metadata": {"note": "PLACEHOLDER polygon. Replace with your field boundary (GeoJSON, lon/lat). Not a real claim."}
+}
